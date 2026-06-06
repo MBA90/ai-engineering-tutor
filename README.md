@@ -19,12 +19,161 @@ The skill is built *around* the book, not as a copy of it. Every explanation is 
 
 ---
 
-## Quick Start
+## Installation
 
-1. Create a [Claude Project](https://claude.ai) and upload `SKILL.md`, `references/curriculum.md`, and `references/figures.md`
-2. Start a conversation and type: **`Teach me AI engineering`**
+### Step 1 — Clone the repo
 
-→ See [docs/loading-the-skill.md](docs/loading-the-skill.md) for full setup options including API usage.
+```bash
+git clone https://github.com/YOUR_USERNAME/ai-engineering-tutor.git
+cd ai-engineering-tutor
+```
+
+### Step 2 — Load into Claude Projects
+
+Claude Projects let you attach files that Claude reads at the start of every conversation — perfect for a persistent course you can resume anytime.
+
+1. Go to [claude.ai](https://claude.ai) and click **New Project**
+2. Open **Project Settings → Add content**
+3. Upload these three files from the repo:
+   ```
+   SKILL.md
+   references/curriculum.md
+   references/figures.md
+   ```
+4. Start a conversation inside the project and type:
+   ```
+   /ai-engineering-tutor
+   ```
+
+That's it. Claude will read the skill files and begin the course.
+
+> **Why Projects?** Your conversation history is preserved across sessions, so the tutor can find your last lesson and resume. It's the closest experience to a real course.
+
+---
+
+## How to Use It
+
+### Calling the skill
+
+The fastest way to activate this skill in any Claude conversation is with its slash command:
+
+```
+/ai-engineering-tutor
+```
+
+Type this at the start of any message and Claude will load the tutor immediately. You can combine it with your first instruction in one go:
+
+```
+/ai-engineering-tutor teach me from the beginning
+/ai-engineering-tutor start at lesson 6.1
+/ai-engineering-tutor quiz me on RAG
+/ai-engineering-tutor where did we leave off?
+```
+
+> Once the skill is active in a session, you don't need to type `/ai-engineering-tutor` again — just use `next`, lesson IDs, or any command directly.
+
+---
+
+### Starting a session
+
+Once the skill is loaded, use any of these prompts to begin:
+
+| What you want | What to type |
+|---------------|--------------|
+| Invoke the skill | `/ai-engineering-tutor` |
+| Start from the beginning | `Teach me AI engineering` or `Start at lesson 1.1` |
+| Jump to a specific lesson | `next 4.2` — goes directly to lesson 4.2 |
+| Jump to a topic | `Give me a lesson on RAG` or `Teach me about finetuning` |
+| Resume where you left off | `Where did we leave off?` or `Continue from lesson 3.2` |
+| Get a recommended path | `I'm a backend dev building a chatbot — where should I start?` |
+
+---
+
+### Navigating lessons
+
+**`next`** is your primary navigation command — it does two things depending on how you use it:
+
+| What you type | What happens |
+|---------------|--------------|
+| `next` | Automatically fetches and teaches the **next lesson** in sequence — no need to know the ID |
+| `next 4.2` | Jumps directly to **lesson 4.2** (or any lesson ID you specify) |
+
+This means you never have to look up lesson IDs to move forward. Just type `next` after finishing a lesson and the tutor picks up exactly where the curriculum left off.
+
+Examples:
+```
+next              → loads the lesson immediately after your current one
+next 4.2          → jumps to lesson 4.2 (Model Selection)
+next 6.1          → jumps to the start of the RAG chapter
+next 10.3         → jumps to the final lesson
+```
+
+---
+
+### During a lesson
+
+Every lesson follows this rhythm:
+
+```
+1. Locate     — lesson ID, title, and the one question this lesson answers
+2. Teach      — 2–4 key concepts with analogies, examples, and inline diagrams
+3. Connect    — why an AI engineer actually cares about this
+4. Check      — 1–2 questions; tutor stops and waits for your answer ← important
+5. Next steps — say "next" to continue, or request notes / flashcards / quiz
+```
+
+The tutor **stops and waits after asking questions** — it won't steamroll into the next topic. Answer in your own words; the tutor will affirm, correct, and fill gaps before moving on.
+
+---
+
+### Study materials
+
+Request these at any time — mid-lesson, end of lesson, or end of chapter:
+
+```
+make me flashcards for lesson 2.4
+quiz me on chapter 5
+save notes for this lesson
+quiz me on RAG
+make me flashcards for chapter 7
+```
+
+| Material | What you get |
+|----------|-------------|
+| **Flashcards** | Interactive flippable deck inline + downloadable `.tsv` for Anki |
+| **Notes** | Markdown summary file: key question, core concepts, analogy, "why it matters" |
+| **Quiz** | 5–8 questions (multiple choice + short answer) with immediate feedback per question |
+
+---
+
+### Resuming across sessions
+
+Every lesson ends with your current **lesson ID** (e.g. `6.4`). Write it down.
+
+When you return:
+```
+Continue from lesson 6.4
+```
+
+If you're using Claude Projects, the tutor can also search your conversation history automatically:
+```
+Where did we leave off?
+```
+
+---
+
+### Useful commands
+
+```
+next                              → automatically fetch and teach the next lesson in sequence
+next 4.2                          → jump directly to lesson 4.2 (any ID works)
+next 6.1                          → jump to the start of the RAG chapter
+quiz me on [topic or chapter]     → generate an interactive quiz
+make me flashcards for [lesson]   → generate flashcards
+save notes for [lesson/chapter]   → save a Markdown summary
+give me a lesson on [topic]       → jump to a topic by name instead of ID
+what's in chapter 6?              → overview of a chapter before diving in
+```
 
 ---
 
@@ -45,57 +194,7 @@ The curriculum covers all 10 chapters of the book, broken into ~40 lessons:
 | 9 | Inference Optimization | 9.1 – 9.3 |
 | 10 | AI Engineering Architecture & User Feedback | 10.1 – 10.3 |
 
-Each lesson has a unique ID (`chapter.lesson`, e.g. `6.4`) so you can **resume exactly where you left off** across sessions.
-
----
-
-## Suggested Learning Paths
-
-| Goal | Path |
-|------|------|
-| 🎓 Full course | `1.1 → 10.3` in order |
-| 🚀 "I just want to build apps" fast track | `1.1, 1.4, 2.4, 4.1, 5.1–5.3, 6.1–6.4, 10.1` |
-| 🔬 "The science" deep dive | `2.1–2.5, 3.1–3.5, 7.1–7.5, 8.1–8.3, 9.1–9.3` |
-| 📊 Evaluation specialist | `3.1–3.5, 4.1–4.3` |
-
----
-
-## How a Lesson Works
-
-Every lesson follows the same rhythm:
-
-```
-1. Locate     — lesson ID, title, and the one question this lesson answers
-2. Teach      — 2–4 key concepts with analogies, examples, and inline diagrams
-3. Connect    — why an AI engineer actually cares about this
-4. Check      — 1–2 questions; tutor stops and waits for your answer
-5. Next steps — "next" for the next lesson, or request notes / flashcards / quiz
-```
-
-The tutor **stops after asking questions** — no steamrolling. Active recall is the point.
-
-→ See [examples/lesson-2.4-sampling.md](examples/lesson-2.4-sampling.md) for a full lesson transcript.
-
----
-
-## Study Materials
-
-Request any of these at any time (or the tutor will offer them at chapter ends):
-
-### 🃏 Flashcards
-- Interactive flippable deck rendered inline
-- Downloadable `.tsv` file importable into **Anki** or any spaced-repetition app
-- 5–10 cards per lesson; one fact per card
-
-→ See [examples/chapter-2-flashcards.md](examples/chapter-2-flashcards.md) for an example.
-
-### 📝 Notes
-- Clean Markdown summary: key question, core concepts, the analogy, and "why it matters"
-- Saved to your outputs directory; one file per lesson or consolidated per chapter
-
-### 🧪 Quizzes
-- 5–8 questions: multiple choice + short answer
-- Interactive with immediate per-question feedback and explanations
+Each lesson has a unique ID (`chapter.lesson`, e.g. `6.4`) for resuming across sessions.
 
 ---
 
@@ -114,87 +213,10 @@ Request any of these at any time (or the tutor will offer them at chapter ends):
 
 ---
 
-## Project Structure
-
-```
-ai-engineering-tutor/
-├── README.md                          # This file
-├── SKILL.md                           # Core tutor instructions (load this into Claude)
-├── CONTRIBUTING.md                    # How to contribute
-├── CHANGELOG.md                       # Version history
-├── LICENSE                            # MIT
-├── .gitignore
-│
-├── references/
-│   ├── curriculum.md                  # Full lesson map: ~40 lessons, all objectives + concepts
-│   └── figures.md                     # Index of 161 book figures → lesson + DRAW/POINT tags
-│
-├── docs/
-│   ├── loading-the-skill.md           # How to set up in Claude Projects or via API
-│   └── how-it-works.md                # Deep dive on the skill architecture
-│
-├── examples/
-│   ├── lesson-2.4-sampling.md         # Sample lesson transcript (Sampling)
-│   └── chapter-2-flashcards.md        # Sample flashcard output
-│
-└── .github/
-    └── ISSUE_TEMPLATE/
-        ├── bug_report.md
-        └── feature_request.md
-```
-
----
-
-## Example Interactions
-
-```
-You:    Teach me AI engineering
-Tutor:  [Orients you to the course, shows chapter list, recommends a starting path]
-
-You:    next
-Tutor:  [Teaches lesson 1.2, draws a diagram, ends with 2 questions — then waits]
-
-You:    make me flashcards for chapter 2
-Tutor:  [Renders an interactive deck + offers a downloadable TSV]
-
-You:    quiz me on RAG
-Tutor:  [Delivers an interactive 6-question quiz on lessons 6.1–6.3]
-
-You:    where did we leave off?
-Tutor:  [Searches past conversations, finds your last lesson ID, resumes]
-```
-
----
-
-## Teaching Principles
-
-The skill is built around four core ideas:
-
-| Principle | Why |
-|-----------|-----|
-| One idea at a time | Finish a lesson feeling you nailed one thing, not glimpsed ten |
-| Examples beat definitions | Concrete analogies build durable understanding |
-| Recall beats re-reading | Retrieval practice is the most evidence-backed learning technique |
-| Keep momentum | Every response ends with one clear next action |
-
----
-
 ## Prerequisites
 
-- Access to **Claude** (claude.ai or API) with this skill loaded
+- Access to **Claude** (claude.ai or Anthropic API)
 - A copy of *AI Engineering* by Chip Huyen (O'Reilly, 2024) — recommended but not required to start
-
----
-
-## Contributing
-
-Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-Good places to start:
-- Sharper learning objectives in the curriculum
-- Better figure takeaways in the figure index
-- Additional learning paths
-- More example transcripts
 
 ---
 
